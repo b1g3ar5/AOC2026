@@ -1,0 +1,89 @@
+cabal-version:      3.14
+name:               AOC2026
+version:            0.1.0.0
+synopsis:           Solutions fo Advent o
+-- description:
+homepage:           https://github.com/b1g3ar5/AOC2026
+license:            BSD-3-Clause
+license-file:       LICENSE
+author:             Nick Straw
+maintainer:         nick@broxholme.com
+-- copyright:
+category:           Puzzle solutions
+build-type:         Simple
+extra-doc-files:
+    CHANGELOG.md
+    README.md
+
+-- extra-source-files:
+
+common extensions
+    default-language: GHC2021
+
+common ghc-options
+    ghc-options: -Wall -Widentities
+
+common rts-options
+    ghc-options: -rtsopts -threaded "-with-rtsopts=-N"
+
+library
+    import:           extensions
+    import:           ghc-options
+    exposed-modules:
+        Lib
+        Utils
+        Queue
+        Day1
+        Day2
+        Day3
+        Day4
+        Day5
+        Day6
+        Day7
+        Day8
+        Day9
+        Day10
+        Day11
+        Day12
+    -- other-modules:
+    -- other-extensions:
+    build-depends:
+        base ^>=4.20.2.0,
+        containers,
+        extra,
+        hashable,
+        parsers,
+        split,
+        timeit,
+        pqueue
+    hs-source-dirs:   src
+    default-language: GHC2024
+
+executable AOC2026
+    import:           extensions
+    import:           ghc-options
+    import:           rts-options
+    main-is:          Main.hs
+    -- other-modules:
+    -- other-extensions:
+    build-depends:
+        base ^>=4.20.2.0,
+        AOC2026,
+        timeit
+
+    hs-source-dirs:   app
+    default-language: GHC2024
+
+test-suite AOC2026-test
+    import:           extensions
+    import:           ghc-options
+    import:           rts-options
+    default-language: GHC2024
+    -- other-modules:
+    -- other-extensions:
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Main.hs
+    build-depends:
+        base ^>=4.20.2.0,
+        AOC2026
