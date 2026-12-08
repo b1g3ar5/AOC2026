@@ -5,4 +5,14 @@
 Run `$ cabal build` to build the project
 ## Documentation
 
-Run `$ cabal haddock --open` to generate a reference for the API of the project.
+Run `$ cabal run`
+
+## Commentary
+
+I had a bit of difficulty with day7 part2 - as did a lot of people.
+But eventually I found a simple way to represent linear equations and this 
+made made the substitution/elimination reasonalby easy.
+
+Day8 was getting complicated until I had a walk round and thought of
+using the brute force of the first part to avoid all the complications
+when the password might overlap the string extensions.
